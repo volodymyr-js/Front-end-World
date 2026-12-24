@@ -39,18 +39,45 @@ interface Array<T> {
   ): U;
 }
 
+interface Array<T> {
+  myReduce<U>(
+    callbackFn: (
+      previousValue: U,
+      currentValue: T,
+      currentIndex: number,
+      array: T[],
+    ) => U,
+    initialValue?: U,
+  ): U;
+}
+
 Array.prototype.myReduce = function<T, U> (
-    this: T[],
-    callbackFn: (previousValue: U, currentValue: T, index: number, array: T[]) => U, 
-    initialValue?: U
-  )
-  {
-  const initialLegth = this.length;
+  this: T[],
+  callbackFanc: (previousValue: U, currentValue: T, currentIndex: number, array: T[]) => U,
+  initialValue?: U
+) {
+  const initialLegth: number = this.length;
   let result = initialValue as U;
-  for (let i = 0; i < initialLegth; i++) {
-    if (i in this) {
-      const elementValue = this[i];
-      result = callbackFn(result, elementValue, i, this);
+  let k: number = 0;
+	const notInitialValue = arguments.length < 2;
+
+  if (notInitialValue) {
+      while(k < initialLegth && !(k in this)) {
+    		k++;
+  		}
+      if (k >= initialLegth) {
+        throw new TypeError('It is empty array!!!')
+      }
+      result = this[k];
+      k++;
+  } else {
+    result = initialValue;
+  }
+  
+  for (; k < initialLegth; k++) {
+    if (k in this) {
+      const elementValue = this[k];
+      result = callbackFanc(result, elementValue, k, this);
     }
   }
   return result;
