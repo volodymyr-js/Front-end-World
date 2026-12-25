@@ -68,10 +68,10 @@ Array.prototype.myReduce = function<T, U> (
       if (k >= initialLegth) {
         throw new TypeError('It is empty array!!!')
       }
-      result = this[k];
+      result = this[k] as unknown as U;
       k++;
   } else {
-    result = initialValue;
+    result = initialValue as unknown as U;
   }
   
   for (; k < initialLegth; k++) {
@@ -82,3 +82,11 @@ Array.prototype.myReduce = function<T, U> (
   }
   return result;
 };
+
+export default function get<T>(
+  objectParam: Record<string, any>,
+  pathParam: string | Array<string | number>,
+  defaultValue?: T,
+): T | undefined {
+  throw new Error('Not implemented!');
+}
