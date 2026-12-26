@@ -83,10 +83,22 @@ Array.prototype.myReduce = function<T, U> (
   return result;
 };
 
+// Implementation of get method.
+
 export default function get<T>(
   objectParam: Record<string, any>,
   pathParam: string | Array<string | number>,
   defaultValue?: T,
 ): T | undefined {
-  throw new Error('Not implemented!');
+  const path: string | Array<string | number>  = Array.isArray(pathParam) ? pathParam : pathParam.split('.');
+	let index: number = 0;
+  const len = path.length;
+  
+	while(objectParam != null && index < len) {
+    objectParam = objectParam[String(path[index++])]
+  }
+
+  const value = index && index === len ? objectParam : undefined;
+  
+  return (value !== undefined ? value : defaultValue) as T;
 }
