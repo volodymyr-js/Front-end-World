@@ -131,3 +131,20 @@ export default function promiseAll<T extends readonly unknown[] | []>(
   }
 );
 }
+
+// Implementation of bind() method.
+
+interface Function {
+  myBind(this: Function, thisArg: any, ...argArray: any[]): Function;
+}
+
+Function.prototype.myBind = function (
+  this: Function,
+  thisArg: any,
+  ...argArray: any[]
+) {
+  const originalFunction = this;
+  return function(...args: any[]) {
+    return originalFunction.apply(thisArg, [...argArray, ...args]);
+  }
+};
