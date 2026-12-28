@@ -102,3 +102,32 @@ export default function get<T>(
   
   return (value !== undefined ? value : defaultValue) as T;
 }
+
+// Implementation promise.all();
+
+export default function promiseAll<T extends readonly unknown[] | []>(
+  iterable: T,
+): Promise<{ -readonly [P in keyof T]: Awaited<T[P]> }> {
+  return new Promise((resolve, reject) => {
+    const result = new Array(iterable.length);
+    let unresolved = iterable.length;
+    if (unresolved === 0) {
+      resolve(result as { -readonly [P in keyof T]: Awaited<T[P]> });
+      return;
+    }
+
+    iterable.forEach(async (element: any, index: number) => {
+      try {
+        const value = await element;
+        result[index] = value;
+        unresolved -= 1;
+        if (unresolved === 0) {
+          resolve(result as { -readonly [P in keyof T]: Awaited<T[P]> });
+        }
+      } catch (err) {
+        reject(err);
+      }
+    })
+  }
+);
+}
