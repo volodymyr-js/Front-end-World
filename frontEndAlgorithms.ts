@@ -148,3 +148,24 @@ Function.prototype.myBind = function (
     return originalFunction.apply(thisArg, [...argArray, ...args]);
   }
 };
+
+// Implementation of throttle() method
+
+type ThrottleFunction<T extends any[]> = (this: any, ...args: T) => any;
+
+export default function throttle<T extends any[]>(
+  func: ThrottleFunction<T>,
+  wait: number,
+): ThrottleFunction<T> {
+	let allowThrottle = false;
+  return function(...args) {
+    if (allowThrottle) {
+      return;
+    }
+    allowThrottle = true;
+    func.apply(this, args);
+    setTimeout(function() {
+      allowThrottle = false;
+    }, wait)
+  }
+}
